@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nexacreativestudio.github.io/neon-bay-game/sitemap.xml
