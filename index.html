@@ -27,14 +27,25 @@ canvas{display:block;touch-action:none}
 #score{font-size:13px;color:#bfefff;font-weight:700;letter-spacing:.08em}
 #wanted{font-size:clamp(15px,3vw,22px);letter-spacing:3px;color:#3a3f5c;line-height:1}
 #wanted .on{color:#ffd54a;text-shadow:0 0 10px #ff9800}
-#navArrow{position:fixed;top:126px;left:50%;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none}
-#arrow{font-size:34px;color:#00e5ff;text-shadow:0 0 14px #00e5ff;line-height:1;display:inline-block;transition:transform .08s linear}
-#navDist{font-family:"Arial Black",Arial,sans-serif;font-size:13px;font-weight:800;text-shadow:0 2px 8px #000}
+#navArrow{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none;background:rgba(10,5,32,.78);border:2px solid #00e5ff;border-radius:16px;padding:6px 22px 8px;backdrop-filter:blur(6px);box-shadow:0 6px 28px rgba(0,0,0,.45);min-width:230px;transition:border-color .2s}
+#arrow{font-size:42px;color:#00e5ff;text-shadow:0 0 16px #00e5ff;line-height:1;display:inline-block;transition:transform .08s linear;vertical-align:middle}
+#navText{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(18px,3.4vw,26px);font-weight:900;letter-spacing:.06em;vertical-align:middle;margin-left:10px;text-shadow:0 2px 8px #000;white-space:nowrap}
+#navDist{font-family:"Arial Black",Arial,sans-serif;font-size:13px;font-weight:800;color:#bfefff;text-shadow:0 2px 8px #000;margin-top:2px}
+#navArrow.turn{border-color:#ffb300}
+#navArrow.near{animation:navPulse .55s ease-in-out infinite alternate}
+@keyframes navPulse{from{box-shadow:0 6px 28px rgba(0,0,0,.45)}to{box-shadow:0 0 34px rgba(255,179,0,.85)}}
+.turnChevron{position:fixed;top:44%;z-index:5;font-size:76px;font-weight:900;color:#ffb300;text-shadow:0 0 26px rgba(255,179,0,.9),0 3px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s;line-height:1}
+#turnLeft{left:10px}#turnRight{right:10px}
+.turnChevron.show{opacity:.95;animation:chevPulse .5s ease-in-out infinite alternate}
+@keyframes chevPulse{from{transform:scale(1)}to{transform:scale(1.22)}}
+#combo{position:fixed;top:212px;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;font-family:"Arial Black",Arial,sans-serif;font-size:15px;font-weight:900;letter-spacing:.08em;color:#0b0620;background:linear-gradient(92deg,#ffb300,#ff2e88);padding:5px 16px;border-radius:999px;opacity:0;transition:opacity .2s;white-space:nowrap}
+#combo.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#navArrow.near,.turnChevron.show{animation:none}}
 #minimap{position:fixed;left:12px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;width:118px;height:118px;border-radius:14px;border:1px solid rgba(0,229,255,.45);background:rgba(10,6,30,.72);pointer-events:none}
 #speedo{right:14px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;padding:6px 14px}
 #speed{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(30px,6vw,46px);font-weight:900;line-height:1}
 #speedo small{letter-spacing:.3em;color:#00e5ff;font-weight:700}
-#bars{display:none;position:fixed;right:14px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:132px;z-index:5;pointer-events:none}
+#bars{position:fixed;right:14px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:132px;z-index:5;pointer-events:none}
 .barLabel{font-size:11px;letter-spacing:.22em;font-weight:700;text-shadow:0 1px 6px #000;display:flex;justify-content:space-between}
 .bar{height:8px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;margin:2px 0 7px}
 .bar>div{height:100%;border-radius:5px}
@@ -86,7 +97,85 @@ canvas{display:block;touch-action:none}
 .keys{margin-top:14px;font-size:14.5px;color:#cfd4ff;font-weight:600;line-height:1.55}
 .keys b{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:0 6px}
 .hidden{display:none!important}
-body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.menu-open #speedo,body.menu-open #bars,body.menu-open .smallBtns,body.menu-open #navArrow{display:none!important}
+#menu{align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(10,3,30,.82) 0%,rgba(10,3,30,.45) 60%,rgba(10,3,30,.18))}
+.menuShell{display:flex;width:min(940px,100%);max-height:calc(100dvh - 30px);background:rgba(11,6,34,.82);border:1px solid rgba(0,229,255,.4);border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden;margin:auto}
+.sidebar{flex:0 0 196px;display:flex;flex-direction:column;gap:6px;padding:18px 14px;background:linear-gradient(180deg,rgba(0,229,255,.10),rgba(255,46,136,.10));border-right:1px solid rgba(0,229,255,.3)}
+.sideBrand{font-family:"Arial Black",Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:.24em;color:#00e5ff;margin:2px 6px 14px;line-height:1.5}
+.sideBtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#d8dcff;font-family:"Arial Black",Arial,sans-serif;font-size:14px;font-weight:800;letter-spacing:.05em;cursor:pointer}
+.sideBtn .sideIco{width:22px;text-align:center;color:#00e5ff;font-size:16px;flex:0 0 22px}
+.sideBtn:hover{background:rgba(255,255,255,.08);color:#fff}
+.sideBtn.active{background:linear-gradient(92deg,rgba(255,46,136,.85),rgba(255,122,0,.85));color:#fff;border-color:rgba(255,255,255,.4)}
+.sideBtn.active .sideIco{color:#fff}
+.sidePoints{margin-top:auto;padding:12px 13px;border:1px solid rgba(255,213,74,.5);border-radius:12px;background:rgba(60,44,0,.35);font-family:"Arial Black",Arial,sans-serif;color:#ffd54a;font-size:15px}
+.sidePoints small{display:block;color:#ffe9a8;font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.14em;margin-bottom:2px}
+.menuMain{flex:1;min-width:0;overflow-y:auto;padding:22px 26px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.menuPanel{display:none}
+.menuPanel.active{display:block}
+.panelTitle{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(24px,4.4vw,34px);font-weight:900;margin:0 0 4px;background:linear-gradient(92deg,#00e5ff,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panelSub{color:#d8dcff;font-size:15px;font-weight:600;margin:0 0 14px;line-height:1.45}
+.miniHead{font-family:"Arial Black",Arial,sans-serif;font-size:12.5px;letter-spacing:.16em;color:#00e5ff;margin:16px 0 8px}
+.dailyRow{margin:0 0 10px}
+.dailyTop{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:700;color:#fff}
+.dailyTop .dailyReward{color:#ffd54a;white-space:nowrap}
+.dailyTop .dailyDone{color:#69f0ae;white-space:nowrap}
+.prog{height:9px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;margin-top:4px}
+.prog>div{height:100%;border-radius:6px;background:linear-gradient(90deg,#00e5ff,#69f0ae);transition:width .4s}
+.prog.gold>div{background:linear-gradient(90deg,#ffb300,#ffd54a)}
+.progLabel{font-size:12.5px;font-weight:700;color:#bfefff;margin-top:3px}
+.nextReward{margin-top:14px;padding:12px 14px;border:1px solid rgba(255,213,74,.55);border-radius:14px;background:rgba(60,44,0,.32)}
+.nextReward .nrTitle{font-family:"Arial Black",Arial,sans-serif;font-size:13px;letter-spacing:.12em;color:#ffd54a}
+.nextReward .nrName{font-size:17px;font-weight:800;color:#fff;margin:3px 0 2px}
+.stageGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stageChip{padding:12px 4px;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:rgba(12,6,34,.66);color:#fff;font-family:"Arial Black",Arial,sans-serif;font-size:15px;font-weight:900;cursor:pointer;text-align:center}
+.stageChip small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:10.5px;font-weight:700;color:#bfefff;margin-top:3px;letter-spacing:.04em}
+.stageChip.selected{border-color:#69f0ae;background:rgba(0,80,50,.45);box-shadow:inset 0 0 0 1px #69f0ae}
+.stageList{margin:6px 0 0;padding:0;list-style:none;font-size:14.5px;font-weight:600;line-height:1.9;color:#e3e7ff}
+.stageList b{color:#00e5ff}
+.pointsBig{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(30px,6vw,44px);font-weight:900;color:#ffd54a;line-height:1.1}
+.pointsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pointsBox{border:1px solid rgba(0,229,255,.35);border-radius:14px;padding:12px 14px;background:rgba(12,6,34,.6)}
+.pointsBox .pbLabel{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#00e5ff}
+.pointsBox .pbVal{font-family:"Arial Black",Arial,sans-serif;font-size:21px;font-weight:900;margin-top:3px}
+.shopGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.shopCard{position:relative;border:1.5px solid rgba(255,213,74,.45);border-radius:16px;padding:16px 14px 14px;background:linear-gradient(180deg,rgba(60,44,0,.38),rgba(12,6,34,.66));text-align:center}
+.shopCard.best{border-color:#69f0ae;background:linear-gradient(180deg,rgba(0,80,50,.42),rgba(12,6,34,.66))}
+.shopBadge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Arial Black",Arial,sans-serif;font-size:10px;font-weight:900;letter-spacing:.12em;color:#0b0620;background:linear-gradient(92deg,#ffb300,#ffd54a);padding:3px 10px;border-radius:999px}
+.shopCard.best .shopBadge{background:linear-gradient(92deg,#69f0ae,#00e5ff)}
+.shopPack{font-family:"Arial Black",Arial,sans-serif;font-size:12px;letter-spacing:.18em;color:#00e5ff}
+.shopPts{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(24px,4.6vw,34px);font-weight:900;color:#ffd54a;line-height:1.15;margin-top:2px}
+.shopPts small{font-size:12px;letter-spacing:.14em;color:#ffe9a8}
+.shopNote{font-size:12.5px;font-weight:700;color:#d8dcff;min-height:32px;line-height:1.3}
+.shopPrice{font-family:"Arial Black",Arial,sans-serif;font-size:20px;font-weight:900;color:#fff;margin:4px 0 9px}
+.buyBtn{display:block;width:100%;padding:12px 6px;border:0;border-radius:12px;background:linear-gradient(92deg,#1eb856,#25d366);color:#06280f;font-family:"Arial Black",Arial,sans-serif;font-size:14px;font-weight:900;letter-spacing:.06em;cursor:pointer;text-decoration:none;text-align:center}
+.buyBtn:active{transform:scale(.97)}
+.buyBtn.done{background:rgba(105,240,174,.22);color:#69f0ae;pointer-events:none}
+.cityShopRow{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(0,229,255,.4);border-radius:16px;padding:12px 14px;margin-top:10px;background:rgba(12,6,34,.66)}
+.cityShopSw{width:42px;height:42px;border-radius:12px;flex:0 0 42px;border:2px solid rgba(255,255,255,.55)}
+.cityShopInfo{flex:1;min-width:0}
+.cityShopName{font-family:"Arial Black",Arial,sans-serif;font-size:16px;font-weight:900}
+.cityShopMeta{font-size:12.5px;font-weight:700;color:#bfefff}
+.cityShopBuy{flex:0 0 auto;text-align:center}
+.cityShopBuy .shopPrice{margin:0 0 6px;font-size:17px}
+.cityShopBuy .buyBtn{width:auto;padding:10px 18px}
+.redeemRow{display:flex;gap:8px;margin-top:10px}
+.redeemRow input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(255,213,74,.55);background:rgba(12,6,34,.8);color:#fff;font-family:"Arial Black",Arial,sans-serif;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;outline:none}
+.redeemRow input:focus{border-color:#ffd54a}
+.redeemRow button{flex:0 0 auto;padding:13px 20px;border:0;border-radius:12px;background:linear-gradient(92deg,#ffb300,#ff7a00);color:#2a1500;font-family:"Arial Black",Arial,sans-serif;font-size:15px;font-weight:900;letter-spacing:.06em;cursor:pointer}
+.redeemRow button:active{transform:scale(.97)}
+.shopSteps{margin:10px 0 0;padding-left:22px;font-size:14.5px;font-weight:700;line-height:1.65;color:#e3e7ff}
+.shopSteps b{color:#ffd54a}
+.sidePoints{cursor:pointer}
+.sidePoints .buyHint{color:#69f0ae;font-size:11px;letter-spacing:.1em}
+#pauseMenu{align-items:center;justify-content:center;background:rgba(8,3,26,.72);z-index:11}
+.pauseCard{width:min(400px,100%);margin:auto;background:rgba(12,6,34,.94);border:1px solid rgba(0,229,255,.5);border-radius:20px;padding:24px;backdrop-filter:blur(10px);box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.pauseCard h2{font-family:"Arial Black",Arial,sans-serif;margin:0 0 4px;font-size:28px;letter-spacing:.06em}
+.pauseCard .pauseSub{color:#bfefff;font-weight:700;font-size:14px;margin:0 0 16px}
+.pauseBtn{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;border:1px solid rgba(0,229,255,.55);background:rgba(0,229,255,.10);color:#fff;font-family:"Arial Black",Arial,sans-serif;font-size:16px;font-weight:900;letter-spacing:.08em;cursor:pointer;text-align:left}
+.pauseBtn:active{transform:scale(.98)}
+.pauseBtn.primary{background:linear-gradient(92deg,#ff2e88,#ff7a00);border:0;text-align:center;font-size:19px}
+.pauseRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.pauseRow .pauseBtn{margin-top:0;text-align:center;font-size:13px;padding:12px 4px}
+body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.menu-open #speedo,body.menu-open #bars,body.menu-open .smallBtns,body.menu-open #navArrow,body.menu-open .turnChevron,body.menu-open #combo{display:none!important}
 .ctl,.iconBtn{white-space:nowrap}
 #overCard{background:rgba(12,6,34,.88);border:1px solid rgba(0,229,255,.45);border-radius:18px;padding:22px;backdrop-filter:blur(8px)}
 #overCard h2{font-family:"Arial Black",Arial,sans-serif;margin:0 0 10px;font-size:26px}
@@ -109,7 +198,7 @@ body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.men
   #bars{bottom:calc(244px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #navArrow{top:138px}
   .iconBtn{font-size:12px}
-  .overlay{align-items:flex-start;padding:8px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(0deg,rgba(10,3,30,.88),rgba(10,3,30,.25) 75%)}
+  .overlay{align-items:flex-start;padding:8px 14px calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(0deg,rgba(10,3,30,.88),rgba(10,3,30,.25) 75%)}
   .gameTitle{font-size:32px}.tagline{display:none}.sub{font-size:13px;margin:4px 0 8px}
   .playBtn{padding:11px;font-size:17px}
   .howto{padding:8px 11px;margin-top:8px}.howto h2{font-size:12.5px;margin-bottom:4px}.howto ol{font-size:12.5px;line-height:1.38}
@@ -127,6 +216,43 @@ body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.men
   .menuFoot{margin-top:7px}
   .copyright{font-size:11.5px;white-space:nowrap}
   .portalToggle{font-size:11.5px;padding:4px 0}
+  #menu{align-items:flex-start}
+  .menuShell{flex-direction:column;max-height:none;margin:0}
+  .sidebar{flex:none;flex-direction:row;flex-wrap:wrap;padding:10px;border-right:0;border-bottom:1px solid rgba(0,229,255,.3);gap:6px}
+  .sideBrand{width:100%;margin:0 2px 4px;font-size:10.5px}
+  .sideBtn{width:auto;flex:1 1 29%;justify-content:center;padding:9px 4px;font-size:12px;gap:5px}
+  .sideBtn .sideIco{width:auto;flex:none;font-size:13px}
+  .sidePoints{width:100%;margin-top:2px;padding:7px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+  .sidePoints small{margin:0}
+  .menuMain{padding:14px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:visible}
+  .chipRow{grid-template-columns:repeat(2,1fr)}
+  .chip .chipName{min-height:0}
+  .stageGrid{grid-template-columns:repeat(4,1fr)}
+  .stageChip{font-size:13px;padding:9px 2px}
+  #navArrow{top:126px;min-width:200px;padding:4px 16px 6px}
+  #arrow{font-size:32px}
+  #combo{top:224px;font-size:13px}
+  .turnChevron{font-size:48px;top:40%}
+  .pointsGrid{grid-template-columns:1fr 1fr}
+  .sideBrand{display:none}
+  .sidePoints{padding:5px 12px}
+  .dailyRow{margin-bottom:6px}
+  .dailyTop{font-size:13.5px}
+  .dailyRow .progLabel{display:none}
+  .miniHead{margin:10px 0 6px}
+  .nextReward{margin-top:10px;padding:9px 12px}
+  .nextReward .nrName{font-size:15px}
+  .menuMain{padding-top:10px}
+  .shopGrid{gap:8px}
+  .shopCard{padding:14px 8px 11px}
+  .shopNote{font-size:11.5px;min-height:42px}
+  .buyBtn{font-size:12px;padding:11px 4px}
+  .cityShopRow{gap:9px;padding:10px}
+  .cityShopSw{width:34px;height:34px;flex-basis:34px}
+  .cityShopName{font-size:14px}
+  .cityShopBuy .buyBtn{padding:9px 12px}
+  .redeemRow input{font-size:13px;padding:12px 10px}
+  .redeemRow button{padding:12px 14px;font-size:13px}
 }
 </style>
 </head>
@@ -148,7 +274,10 @@ body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.men
   </div>
 </div>
 
-<div id="navArrow"><span id="arrow">➤</span><div id="navDist"></div></div>
+<div id="navArrow"><span id="arrow">➤</span><span id="navText">GO STRAIGHT</span><div id="navDist"></div></div>
+<div class="turnChevron" id="turnLeft">◀◀</div>
+<div class="turnChevron" id="turnRight">▶▶</div>
+<div id="combo"></div>
 <canvas id="minimap" width="236" height="236"></canvas>
 
 <div id="bars">
@@ -165,6 +294,7 @@ body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.men
 <div id="toast"></div>
 
 <div class="smallBtns">
+  <button class="iconBtn" id="btnMenuHud" aria-label="Menu">☰</button>
   <button class="iconBtn" id="btnPause" aria-label="Pause">❚❚</button>
   <button class="iconBtn" id="btnSound" aria-label="Sound">♪</button>
   <button class="iconBtn" id="btnFull" aria-label="Fullscreen">⛶</button>
@@ -181,36 +311,163 @@ body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.men
 </div>
 
 <div class="overlay" id="menu">
-  <div class="card">
-    <div class="brand">NEXA CREATIVE STUDIO</div>
-    <h1 class="gameTitle">NEON BAY</h1>
-    <div class="tagline">OPEN CITY DRIVE</div>
-    <p class="sub">Stages, coins, ramps and police chases — tap and play!</p>
-    <button class="playBtn" id="btnPlay">▶ &nbsp;PLAY — STAGE 1</button>
-    <div class="selectHead"><span>CHOOSE YOUR CAR</span><span class="wallet">POINTS ◉ <b id="walletPoints">0</b></span></div>
-    <div class="chipRow" id="carRow"></div>
-    <div class="selectHead"><span>CHOOSE YOUR CITY</span><span class="walletDim">stages keep going: 1, 2, 3, 4, 5…</span></div>
-    <div class="chipRow" id="cityRow"></div>
-    <div class="selectNote" id="selectNote">Earn points to unlock cars &amp; cities.</div>
-    <div class="howto">
-      <h2>HOW TO START — EASY</h2>
-      <ol>
-        <li>Tap <b>PLAY</b> — car runs by itself.</li>
-        <li>Tap <b>◀</b> <b>▶</b> to turn. That is all!</li>
-        <li>Hold <b>⚡ BOOST</b> for extra speed.</li>
-        <li>Collect coins, follow blue arrow.</li>
-        <li>Clear stage goal → next stage.</li>
-      </ol>
+  <div class="menuShell">
+    <nav class="sidebar" aria-label="Game menu">
+      <div class="sideBrand">NEON BAY<br>OPEN CITY DRIVE</div>
+      <button class="sideBtn active" type="button" data-panel="play"><span class="sideIco">▶</span>Play</button>
+      <button class="sideBtn" type="button" data-panel="cars"><span class="sideIco">▣</span>Cars</button>
+      <button class="sideBtn" type="button" data-panel="cities"><span class="sideIco">▦</span>Cities</button>
+      <button class="sideBtn" type="button" data-panel="stages"><span class="sideIco">★</span>Stages</button>
+      <button class="sideBtn" type="button" data-panel="points"><span class="sideIco">◉</span>Points</button>
+      <button class="sideBtn" type="button" data-panel="shop" id="sideShop"><span class="sideIco">$</span>Shop</button>
+      <button class="sideBtn" type="button" data-panel="how"><span class="sideIco">?</span>How to Play</button>
+      <button class="sideBtn" type="button" data-panel="contact" id="sideContact"><span class="sideIco">✉</span>Contact Nexa</button>
+      <div class="sidePoints" id="sidePointsBox" title="Buy points"><small>POINTS <span class="buyHint shopJump">+ BUY</span></small><span>◉ <b id="sidePointsVal">0</b></span></div>
+    </nav>
+    <main class="menuMain">
+      <section class="menuPanel active" id="panel-play">
+        <div class="brand">NEXA CREATIVE STUDIO</div>
+        <h1 class="gameTitle">NEON BAY</h1>
+        <div class="tagline">OPEN CITY DRIVE</div>
+        <p class="sub">Long stages, clear arrow guidance, coins, ramps and police chases — tap and play!</p>
+        <button class="playBtn" id="btnPlay">▶ &nbsp;PLAY — STAGE 1</button>
+        <div class="nextReward" id="nextRewardBox">
+          <div class="nrTitle">NEXT REWARD</div>
+          <div class="nrName" id="nextRewardName">—</div>
+          <div class="prog gold"><div id="nextRewardBar" style="width:0%"></div></div>
+          <div class="progLabel" id="nextRewardLabel"></div>
+        </div>
+        <div class="miniHead">TODAY'S MISSIONS — BONUS POINTS</div>
+        <div id="dailyList"></div>
+        <div class="keys">Keyboard: <b>←</b> <b>→</b> turn &nbsp; <b>SPACE</b> boost &nbsp; <b>P</b> pause &nbsp; <b>C</b> camera</div>
+        <div class="menuFoot">
+          <div class="copyright">© 2026 Nexa Creative Studio</div>
+          <button class="portalToggle" id="btnPortal" type="button">CrazyGames version — hide contact links</button>
+        </div>
+      </section>
+      <section class="menuPanel" id="panel-cars">
+        <h2 class="panelTitle">Cars</h2>
+        <p class="panelSub">Earn points in stages to unlock faster cars. Tap a car to use it.</p>
+        <div class="selectHead"><span>CHOOSE YOUR CAR</span><span class="wallet">POINTS ◉ <b id="walletPoints">0</b></span></div>
+        <div class="chipRow" id="carRow"></div>
+        <div class="selectNote" id="selectNote">Earn points to unlock cars &amp; cities.</div>
+        <div class="miniHead">NEXT CAR UNLOCK</div>
+        <div class="prog gold"><div id="unlockCarBar" style="width:0%"></div></div>
+        <div class="progLabel" id="unlockCarLabel"></div>
+        <button class="playBtn playBtnAlt" type="button" style="margin-top:16px">▶ &nbsp;PLAY</button>
+      </section>
+      <section class="menuPanel" id="panel-cities">
+        <h2 class="panelTitle">Cities</h2>
+        <p class="panelSub">New cities give more points per stage — and more traffic. Stages keep going: 1, 2, 3, 4, 5…</p>
+        <div class="selectHead"><span>CHOOSE YOUR CITY</span><span class="walletDim">higher city = more points</span></div>
+        <div class="chipRow" id="cityRow"></div>
+        <div class="selectNote" id="selectNote2">Earn points to unlock cars &amp; cities.</div>
+        <div class="miniHead">NEXT CITY UNLOCK</div>
+        <div class="prog gold"><div id="unlockCityBar" style="width:0%"></div></div>
+        <div class="progLabel" id="unlockCityLabel"></div>
+        <button class="ghostBtn shopJumpBtn" type="button">▦ &nbsp;UNLOCK CITY INSTANTLY — SHOP</button>
+        <button class="playBtn playBtnAlt" type="button" style="margin-top:16px">▶ &nbsp;PLAY</button>
+      </section>
+      <section class="menuPanel" id="panel-stages">
+        <h2 class="panelTitle">Stages</h2>
+        <p class="panelSub">Every stage is a long drive: first the road goes straight, then the arrow tells you <b>turn left</b> or <b>turn right</b> at each checkpoint. Pick a starting stage:</p>
+        <div class="stageGrid" id="stageRow"></div>
+        <div class="selectNote" id="stageNote"></div>
+        <div class="miniHead">COMING UP</div>
+        <ul class="stageList" id="stageList"></ul>
+        <button class="playBtn playBtnAlt" type="button" style="margin-top:16px">▶ &nbsp;PLAY</button>
+      </section>
+      <section class="menuPanel" id="panel-points">
+        <h2 class="panelTitle">Points</h2>
+        <p class="panelSub">Points unlock cars and cities. You keep every point you earn — even if the police catch you.</p>
+        <div class="pointsBig">◉ <span id="pointsTotal">0</span></div>
+        <div class="pointsGrid">
+          <div class="pointsBox"><div class="pbLabel">SAVED POINTS</div><div class="pbVal">◉ <span id="pointsWallet">0</span></div></div>
+          <div class="pointsBox"><div class="pbLabel">THIS RUN</div><div class="pbVal">◉ <span id="pointsRun">0</span></div></div>
+        </div>
+        <div class="miniHead">UNLOCK PROGRESS</div>
+        <div class="progLabel" id="unlockCarLabel2"></div>
+        <div class="prog gold"><div id="unlockCarBar2" style="width:0%"></div></div>
+        <div class="progLabel" id="unlockCityLabel2" style="margin-top:10px"></div>
+        <div class="prog gold"><div id="unlockCityBar2" style="width:0%"></div></div>
+        <div class="miniHead">TODAY'S MISSIONS</div>
+        <div id="dailyList2"></div>
+        <div class="miniHead">HOW TO EARN FAST</div>
+        <ul class="stageList">
+          <li><b>Stage clear</b> — big reward, grows every stage</li>
+          <li><b>Checkpoints</b> — bonus at every arrow point</li>
+          <li><b>Near miss</b> — pass traffic close at speed, combo grows</li>
+          <li><b>Coins &amp; ramps</b> — golden coins and air time</li>
+          <li><b>Daily missions</b> — bonus points every day</li>
+        </ul>
+        <button class="ghostBtn shopJumpBtn" type="button">◉ &nbsp;BUY POINTS — SHOP</button>
+      </section>
+      <section class="menuPanel" id="panel-shop">
+        <h2 class="panelTitle">Shop</h2>
+        <p class="panelSub">Buy points packs or unlock a new city instantly — no grinding. Your balance: <b style="color:#ffd54a">◉ <span id="shopWallet">0</span></b></p>
+        <div class="miniHead">POINTS PACKS</div>
+        <div class="shopGrid" id="packGrid"></div>
+        <div class="miniHead">UNLOCK A CITY INSTANTLY</div>
+        <div id="cityShopList"></div>
+        <div class="miniHead">GOT A REDEEM CODE?</div>
+        <div class="redeemRow">
+          <input id="redeemInput" type="text" placeholder="NB-XXXX-XXXXXX-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Redeem code">
+          <button id="btnRedeem" type="button">REDEEM</button>
+        </div>
+        <div class="selectNote" id="shopNote">After payment you get a code on WhatsApp — enter it here and your points or city unlock right away.</div>
+        <div class="miniHead">HOW BUYING WORKS</div>
+        <ol class="shopSteps">
+          <li>Tap <b>BUY</b> — WhatsApp opens with your order ready.</li>
+          <li><b>Payment first</b> — pay the pack price, then send the payment screenshot.</li>
+          <li>You receive your <b>redeem code</b> — enter it above. Keep the code safe: enter it again anytime to restore your purchase.</li>
+        </ol>
+      </section>
+      <section class="menuPanel" id="panel-how">
+        <h2 class="panelTitle">How to Play</h2>
+        <p class="panelSub">Very easy — the car drives by itself. You only turn.</p>
+        <div class="howto">
+          <h2>STEP BY STEP</h2>
+          <ol>
+            <li>Tap <b>PLAY</b> — car runs by itself, road starts straight.</li>
+            <li>Watch the big arrow on top: <b>GO STRAIGHT</b>, <b>TURN LEFT ◀◀</b> or <b>TURN RIGHT ▶▶</b>.</li>
+            <li>Tap <b>◀</b> <b>▶</b> buttons (or ← → keys) to turn that way.</li>
+            <li>Drive through each blue checkpoint ring until the stage is clear.</li>
+            <li>Hold <b>⚡ BOOST</b> for extra speed. Collect golden coins.</li>
+            <li>Pass cars closely for <b>NEAR MISS</b> combo points.</li>
+            <li>Crashes raise wanted stars ★ — lose the police or they bust you.</li>
+            <li>Clear the stage goal → next, longer stage. Points unlock cars &amp; cities.</li>
+          </ol>
+        </div>
+        <div class="keys" style="display:block">Keyboard: <b>←</b> <b>→</b> turn &nbsp; <b>SPACE</b> boost &nbsp; <b>P</b> pause &nbsp; <b>C</b> camera &nbsp; <b>ENTER</b> play</div>
+        <button class="playBtn playBtnAlt" type="button" style="margin-top:16px">▶ &nbsp;PLAY</button>
+      </section>
+      <section class="menuPanel" id="panel-contact">
+        <h2 class="panelTitle">Contact Nexa</h2>
+        <p class="panelSub">Neon Bay is made by <b>Nexa Creative Studio</b> — graphic design, websites, video editing and custom software for your business.</p>
+        <div class="contact" style="font-size:16px;line-height:1.9">
+          WhatsApp: <a href="https://wa.me/923030058814" target="_blank" rel="noopener">+92 303 0058814</a><br>
+          Email: <a href="mailto:nexacreativestudio17@gmail.com">nexacreativestudio17@gmail.com</a><br>
+          Website: <a href="https://sites.google.com/view/nexacreativehub" target="_blank" rel="noopener">nexacreativehub</a><br>
+          YouTube: <a href="https://youtube.com/@nexacreativestudio1" target="_blank" rel="noopener">@nexacreativestudio1</a>
+        </div>
+        <div class="copyright" style="margin-top:16px">© 2026 Nexa Creative Studio · Neon Bay — original game, all rights reserved.</div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="overlay hidden" id="pauseMenu">
+  <div class="pauseCard">
+    <h2>PAUSED</h2>
+    <p class="pauseSub" id="pauseSub">Stage 1 · Downtown</p>
+    <button class="pauseBtn primary" id="btnResume" type="button">▶ &nbsp;RESUME</button>
+    <button class="pauseBtn" id="btnRestart" type="button">↻ &nbsp;RESTART RUN</button>
+    <div class="pauseRow">
+      <button class="pauseBtn" id="btnSound2" type="button">♪ SOUND ON</button>
+      <button class="pauseBtn" id="btnCam2" type="button">CAMERA</button>
+      <button class="pauseBtn" id="btnShake" type="button">SHAKE ON</button>
     </div>
-    <div class="keys">Keyboard: <b>←</b> <b>→</b> turn &nbsp; <b>SPACE</b> boost &nbsp; <b>P</b> pause &nbsp; <b>C</b> camera</div>
-    <div class="contact">
-      Nexa Creative Studio · WhatsApp: <a href="https://wa.me/923030058814" target="_blank" rel="noopener">+92 303 0058814</a><br>
-      Email: <a href="mailto:nexacreativestudio17@gmail.com">nexacreativestudio17@gmail.com</a> · <a href="https://sites.google.com/view/nexacreativehub" target="_blank" rel="noopener">nexacreativehub</a>
-    </div>
-    <div class="menuFoot">
-      <div class="copyright">© 2026 Nexa Creative Studio</div>
-      <button class="portalToggle" id="btnPortal" type="button">CrazyGames version — hide contact links</button>
-    </div>
+    <button class="pauseBtn" id="btnPauseMenu" type="button">☰ &nbsp;MAIN MENU — CARS · CITIES · STAGES</button>
   </div>
 </div>
 
@@ -231,10 +488,10 @@ var G={car:0,city:0,wallet:0,
 unlockedCars:[true,false,false,false],
 unlockedCities:[true,false,false,false],
 cars:[
-{name:'Bay Runner',cost:0,css:'#ff2e63',color:0xff2e63,cruise:56,boost:84,accel:34,steer:2.15,scale:1,tag:'balanced and easy'},
-{name:'Sunset GT',cost:1500,css:'#ff7a00',color:0xff7a00,cruise:60,boost:90,accel:38,steer:2.25,scale:1.02,tag:'faster on straights'},
-{name:'Lynx Turbo',cost:4000,css:'#00bfa5',color:0x00bfa5,cruise:64,boost:96,accel:42,steer:2.42,scale:0.97,tag:'sharp, quick turns'},
-{name:'Golden Crown',cost:9000,css:'#ffc400',color:0xffc400,cruise:68,boost:104,accel:47,steer:2.5,scale:1.05,tag:'the fastest car'}],
+{name:'Bay Runner',cost:0,css:'#ff2e63',color:0xff2e63,cruise:27,boost:42,accel:17,steer:2.3,scale:1,tag:'balanced and easy'},
+{name:'Sunset GT',cost:1500,css:'#ff7a00',color:0xff7a00,cruise:29,boost:45,accel:19,steer:2.4,scale:1.02,tag:'faster on straights'},
+{name:'Lynx Turbo',cost:4000,css:'#00bfa5',color:0x00bfa5,cruise:31,boost:48,accel:21,steer:2.55,scale:0.97,tag:'sharp, quick turns'},
+{name:'Golden Crown',cost:9000,css:'#ffc400',color:0xffc400,cruise:33,boost:52,accel:23,steer:2.65,scale:1.05,tag:'the fastest car'}],
 cities:[
 {name:'Neon Bay',cost:0,mult:1,traffic:0,speed:0,tag:'sunset streets',
 palette:{top:'#1a0d57',mid:'#9e298c',low:'#ff8540',fog:'#5a2a6e',hemiSky:'#ffc4e0',hemiGround:'#2a3460',ground:'#272b45',ocean:'#0a4d6e',beach:'#d9b380',sun:'#ffa060'}},
@@ -246,7 +503,7 @@ palette:{top:'#050818',mid:'#1b2a6e',low:'#ff5e8a',fog:'#1a2350',hemiSky:'#a8c8f
 palette:{top:'#2e1a4e',mid:'#a03a5e',low:'#ffb347',fog:'#8a5a4a',hemiSky:'#ffd9b0',hemiGround:'#4a2e1d',ground:'#4a3a30',ocean:'#146e7e',beach:'#f0d29a',sun:'#ffcf8a'}}]};
 window.__nexaGarage=G;
 function fmt(n){return n.toLocaleString();}
-function note(msg){var el=document.getElementById('selectNote');if(el)el.textContent=msg;}
+function note(msg){['selectNote','selectNote2'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=msg;});}
 function buzz(){if(navigator.vibrate)navigator.vibrate(12);}
 function chip(item,meta,state,onTap){
   var b=document.createElement('button');b.type='button';
@@ -263,6 +520,9 @@ function chip(item,meta,state,onTap){
 }
 function renderChips(){
   var w=document.getElementById('walletPoints');if(w)w.textContent=fmt(G.wallet);
+  var sp=document.getElementById('sidePointsVal');if(sp)sp.textContent=fmt(G.wallet);
+  var sw=document.getElementById('shopWallet');if(sw)sw.textContent=fmt(G.wallet);
+  if(typeof renderShop==='function')renderShop();
   var play=document.getElementById('btnPlay');
   if(play&&!play.dataset.failed)play.textContent='▶  PLAY — '+G.cities[G.city].name.toUpperCase();
   var carRow=document.getElementById('carRow'),cityRow=document.getElementById('cityRow');
@@ -280,7 +540,7 @@ function chooseCar(i){
   if(G.unlockedCars[i]){G.car=i;note(car.name+' selected — '+car.tag+'.');}
   else if(G.wallet>=car.cost){G.wallet-=car.cost;G.unlockedCars[i]=true;G.car=i;buzz();
     note('Unlocked '+car.name+'! '+car.tag+'. Tap PLAY!');}
-  else note(car.name+' is locked — needs ◉ '+fmt(car.cost)+'. You have ◉ '+fmt(G.wallet)+'. Earn points in stages!');
+  else note(car.name+' is locked — needs ◉ '+fmt(car.cost)+'. You have ◉ '+fmt(G.wallet)+'. Earn points in stages or buy a pack in the Shop!');
   renderChips();if(window.__nexaOnSelect)window.__nexaOnSelect();
 }
 function chooseCity(i){
@@ -288,11 +548,143 @@ function chooseCity(i){
   if(G.unlockedCities[i]){G.city=i;note(city.name+' selected — '+city.tag+', points x'+city.mult+'.');}
   else if(G.wallet>=city.cost){G.wallet-=city.cost;G.unlockedCities[i]=true;G.city=i;buzz();
     note('Unlocked '+city.name+'! '+city.tag+', points x'+city.mult+'. Tap PLAY!');}
-  else note(city.name+' is locked — needs ◉ '+fmt(city.cost)+'. You have ◉ '+fmt(G.wallet)+'. Earn points in stages!');
+  else note(city.name+' is locked — needs ◉ '+fmt(city.cost)+'. You have ◉ '+fmt(G.wallet)+'. Earn points, buy a pack, or unlock it instantly in the Shop!');
   renderChips();if(window.__nexaOnSelect)window.__nexaOnSelect();
 }
+/* ---------- Shop: buy points packs / unlock cities ----------
+   Payment first on WhatsApp; buyer then gets a redeem code.
+   Only code hashes live here, never the codes themselves. */
+var PACKS=[
+{name:'STARTER',points:2500,price:'$0.99',note:'Unlock Palm Coast city or the Sunset GT car',badge:''},
+{name:'PRO',points:7500,price:'$2.49',note:'Unlock Metro Heights + a faster car',badge:'POPULAR'},
+{name:'MEGA',points:20000,price:'$4.99',note:'All cars — or Royal Dunes + Metro Heights',badge:''},
+{name:'ROYAL',points:50000,price:'$9.99',note:'Everything unlocked, points to spare',badge:'BEST VALUE'}];
+var CITY_PRICES=['','$1.49','$2.99','$4.99'];
+var REDEEM={
+'ec8ca849-d748d6be':['points',2500],'b15ed042-aabdaa17':['points',2500],'5d331882-b2304b5f':['points',2500],
+'2cbcd49-c87dabd6':['points',7500],'a73541a1-96bc6578':['points',7500],'ea09ee53-f32c2062':['points',7500],
+'276b525a-285ea59':['points',20000],'94e2dda6-85ca01db':['points',20000],'e64b968b-8a216334':['points',20000],
+'26f3f5b8-a2a9f6ff':['points',50000],'153f3cdb-8a25a922':['points',50000],'5fab56ab-2581251e':['points',50000],
+'c55e44b3-b4961a3a':['city',1],'e2c91ce-3db211d9':['city',1],'9f4545d-7107cd0c':['city',1],
+'f181fa29-c5ee99a':['city',2],'946df952-9ae76d45':['city',2],'36035e2c-da9b3031':['city',2],
+'90ba9a92-c1c57b17':['city',3],'de6af4a7-7fa28dc0':['city',3],'eda189e1-eee2224e':['city',3]};
+var redeemedCodes={};
+function shopNote(msg){var el=document.getElementById('shopNote');if(el)el.textContent=msg;}
+function waOrder(text){return 'https://wa.me/923030058814?text='+encodeURIComponent(text);}
+function renderShop(){
+  var grid=document.getElementById('packGrid');
+  if(grid&&!grid.dataset.built){
+    grid.dataset.built='1';
+    PACKS.forEach(function(pack,i){
+      var card=document.createElement('div');
+      card.className='shopCard'+(pack.badge==='BEST VALUE'?' best':'');
+      var html='';
+      if(pack.badge)html+='<div class="shopBadge">'+pack.badge+'</div>';
+      html+='<div class="shopPack">'+pack.name+' PACK</div>'+
+        '<div class="shopPts">◉ '+fmt(pack.points)+'<br><small>POINTS</small></div>'+
+        '<div class="shopNote">'+pack.note+'</div>'+
+        '<div class="shopPrice">'+pack.price+'</div>';
+      card.innerHTML=html;
+      var buy=document.createElement('a');
+      buy.className='buyBtn';buy.target='_blank';buy.rel='noopener';
+      buy.textContent='BUY ON WHATSAPP';
+      buy.href=waOrder('Hi Nexa Creative Studio! I want to buy the Neon Bay '+pack.name+' Pack ('+fmt(pack.points)+' points) for '+pack.price+'. Please share payment details. I will pay first, then please send my redeem code.');
+      card.appendChild(buy);
+      grid.appendChild(card);
+    });
+  }
+  var list=document.getElementById('cityShopList');
+  if(list){
+    list.innerHTML='';
+    G.cities.forEach(function(city,i){
+      if(i===0)return;
+      var row=document.createElement('div');row.className='cityShopRow';
+      var sw=document.createElement('div');sw.className='cityShopSw';
+      sw.style.background='linear-gradient(180deg,'+city.palette.low+','+city.palette.mid+' 55%,'+city.palette.top+')';
+      var info=document.createElement('div');info.className='cityShopInfo';
+      info.innerHTML='<div class="cityShopName">'+city.name+'</div>'+
+        '<div class="cityShopMeta">'+city.tag+' · points x'+city.mult+' · or ◉ '+fmt(city.cost)+'</div>';
+      var buyWrap=document.createElement('div');buyWrap.className='cityShopBuy';
+      if(G.unlockedCities[i]){
+        buyWrap.innerHTML='<div class="shopPrice" style="color:#69f0ae">✓</div>';
+        var done=document.createElement('span');done.className='buyBtn done';done.textContent='UNLOCKED';
+        buyWrap.appendChild(done);
+      }else{
+        buyWrap.innerHTML='<div class="shopPrice">'+CITY_PRICES[i]+'</div>';
+        var buy=document.createElement('a');
+        buy.className='buyBtn';buy.target='_blank';buy.rel='noopener';
+        buy.textContent='BUY CITY';
+        buy.href=waOrder('Hi Nexa Creative Studio! I want to unlock the '+city.name+' city in Neon Bay for '+CITY_PRICES[i]+'. Please share payment details. I will pay first, then please send my redeem code.');
+        buyWrap.appendChild(buy);
+      }
+      row.appendChild(sw);row.appendChild(info);row.appendChild(buyWrap);
+      list.appendChild(row);
+    });
+  }
+}
+function codeHash(s){
+  var a=5381,b=0,i,c;
+  for(i=0;i<s.length;i++){c=s.charCodeAt(i);
+    a=(((a<<5)+a)+c)>>>0;
+    b=(c+(b<<6)+(b<<16)-b)>>>0;}
+  return a.toString(16)+'-'+b.toString(16);
+}
+function redeemCode(){
+  var input=document.getElementById('redeemInput');
+  if(!input)return;
+  var clean=input.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(clean.length<8){shopNote('Enter your full redeem code first — it looks like NB-XXXX-XXXXXX-XXXXXX.');return;}
+  var hash=codeHash(clean),reward=REDEEM[hash];
+  if(!reward){shopNote('That code is not valid. Check it and try again, or buy a pack above to get a code.');return;}
+  if(redeemedCodes[hash]){shopNote('This code is already redeemed in this session — your purchase is already active.');return;}
+  redeemedCodes[hash]=true;buzz();input.value='';
+  if(reward[0]==='points'){
+    G.wallet+=reward[1];
+    shopNote('✓ Success! ◉ '+fmt(reward[1])+' points added. New balance: ◉ '+fmt(G.wallet)+'. Spend them on cars and cities!');
+    note('◉ '+fmt(reward[1])+' points added — balance ◉ '+fmt(G.wallet)+'.');
+  }else{
+    var city=G.cities[reward[1]];
+    G.unlockedCities[reward[1]]=true;G.city=reward[1];
+    shopNote('✓ Success! '+city.name+' city unlocked and selected — points x'+city.mult+'. Tap PLAY!');
+    note(city.name+' unlocked — '+city.tag+', points x'+city.mult+'. Tap PLAY!');
+  }
+  renderChips();if(window.__nexaOnSelect)window.__nexaOnSelect();
+}
+var btnRedeem=document.getElementById('btnRedeem');
+if(btnRedeem)btnRedeem.addEventListener('click',redeemCode);
+var redeemInput=document.getElementById('redeemInput');
+if(redeemInput)redeemInput.addEventListener('keydown',function(e){if(e.key==='Enter')redeemCode();});
+function goShop(){if(document.getElementById('panel-shop')&&window.__nexaShowPanel)window.__nexaShowPanel('shop');}
+document.querySelectorAll('.shopJumpBtn').forEach(function(b){b.addEventListener('click',goShop);});
+var sidePointsBox=document.getElementById('sidePointsBox');
+if(sidePointsBox)sidePointsBox.addEventListener('click',goShop);
 window.__nexaAddPoints=function(n){G.wallet+=Math.max(0,Math.round(n));renderChips();};
 renderChips();
+
+/* sidebar menu: Play / Cars / Cities / Stages / Points / How to Play / Contact */
+(function(){
+  var btns=document.querySelectorAll('.sideBtn[data-panel]');
+  var current='play';
+  function show(name){
+    current=name;
+    btns.forEach(function(b){b.classList.toggle('active',b.dataset.panel===name);});
+    document.querySelectorAll('.menuPanel').forEach(function(pn){
+      pn.classList.toggle('active',pn.id==='panel-'+name);
+    });
+    var main=document.querySelector('.menuMain');if(main)main.scrollTop=0;
+    var menu=document.getElementById('menu');if(menu)menu.scrollTop=0;
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.dataset.panel==='play'&&current==='play'){
+        var play=document.getElementById('btnPlay');
+        if(play&&!play.dataset.failed){play.click();return;}
+      }
+      show(b.dataset.panel);
+    });
+  });
+  window.__nexaShowPanel=show;
+})();
 
 /* Portal mode: no external contact links in the submission version. */
 function isPortal(){
@@ -312,7 +704,7 @@ function isPortal(){
   return false;
 }
 function activatePortal(manual){
-  var nodes=document.querySelectorAll('.contact,#btnPortal');
+  var nodes=document.querySelectorAll('.contact,#btnPortal,#sideContact,#panel-contact,#sideShop,#panel-shop,.shopJumpBtn,.shopJump');
   for(var i=0;i<nodes.length;i++){
     if(nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i]);
   }
@@ -321,7 +713,7 @@ function activatePortal(manual){
     var noteEl=document.createElement('div');
     noteEl.className='portalNote';
     noteEl.textContent='Portal mode ON — contact links removed. Reload the page to see the public version again.';
-    var card=document.querySelector('#menu .card');
+    var card=document.querySelector('#panel-play');
     if(card)card.appendChild(noteEl);
   }
 }
@@ -707,7 +1099,7 @@ for(var ti=0;ti<11;ti++){
   var dir=Math.random()<0.5?1:-1;
   var car=makeCar(pick(trafficColors),{});
   scene.add(car);
-  var t={mesh:car,axis:axis,road:road,dir:dir,speed:rand(9,15),pos:rand(-190,190)};
+  var t={mesh:car,axis:axis,road:road,dir:dir,speed:rand(8,13),pos:rand(-190,190)};
   traffic.push(t);
 }
 function trafficPos(t){
@@ -802,9 +1194,10 @@ function sirenBlip(){beep(880,0.14,'square',0.05);beep(660,0.14,'square',0.05,0.
 /* ---------- game state ---------- */
 var S={};
 var input={left:false,right:false,gas:false,brake:false,nitro:false,drift:false};
-var camMode=0,shake=0,menuAngle=0;
+var camMode=0,shake=0,menuAngle=0,shakeOn=true;
 var el={};
 ['missionLabel','missionText','missionSub','timerBar','coins','score','wanted','arrow','navDist',
+ 'navArrow','navText','turnLeft','turnRight','combo',
  'speed','healthBar','healthNum','nitroBar','bustWrap','bustBar','toast','damage','menu',
  'gameOver','overTitle','finalStats'].forEach(function(id){el[id]=document.getElementById(id);});
 var starEls=el.wanted.querySelectorAll('span');
@@ -818,9 +1211,43 @@ function toast(text,color){
 }
 
 var DISTRICTS=['Downtown','Harbor','Old Town','Beachfront','Market','Skyline','Marina','Uptown'];
+
+/* daily-style missions: three picked by today's date, progress kept for the session */
+var DAILY_POOL=[
+ {key:'coins',label:'Collect 25 golden coins',target:25,reward:500},
+ {key:'stages',label:'Clear 3 stages',target:3,reward:800},
+ {key:'near',label:'8 near-miss passes',target:8,reward:600},
+ {key:'checkpoints',label:'Pass 15 checkpoints',target:15,reward:600},
+ {key:'air',label:'5 ramp air-time jumps',target:5,reward:500},
+ {key:'coins',label:'Collect 40 golden coins',target:40,reward:900},
+ {key:'stages',label:'Clear 5 stages',target:5,reward:1400},
+ {key:'near',label:'15 near-miss passes',target:15,reward:1100}];
+var DAILY=(function(){
+  var now=new Date();
+  var seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+  var picks=[],used={};
+  for(var i=0;picks.length<3&&i<40;i++){
+    var idx=(seed*(i+3)+i*i*7)%DAILY_POOL.length;
+    if(used[DAILY_POOL[idx].key+DAILY_POOL[idx].target])continue;
+    used[DAILY_POOL[idx].key+DAILY_POOL[idx].target]=1;
+    picks.push(DAILY_POOL[idx]);
+  }
+  return{missions:picks,progress:{coins:0,stages:0,near:0,checkpoints:0,air:0},claimed:{}};
+})();
+function addDaily(key,n){
+  DAILY.progress[key]=(DAILY.progress[key]||0)+n;
+  DAILY.missions.forEach(function(m,i){
+    if(m.key===key&&!DAILY.claimed[i]&&DAILY.progress[key]>=m.target){
+      DAILY.claimed[i]=true;
+      if(window.__nexaAddPoints)window.__nexaAddPoints(m.reward);
+      toast('DAILY MISSION DONE  +◉'+m.reward.toLocaleString(),'#ffd54a');
+      jingle();
+    }
+  });
+}
 function selectedCar(){
   var G=window.__nexaGarage;
-  return G?G.cars[G.car]:{name:'Bay Runner',color:0xff2e63,cruise:56,boost:84,accel:34,steer:2.15,scale:1};
+  return G?G.cars[G.car]:{name:'Bay Runner',color:0xff2e63,cruise:27,boost:42,accel:17,steer:2.3,scale:1};
 }
 function selectedCity(){
   var G=window.__nexaGarage;
@@ -848,22 +1275,76 @@ function applyTheme(city,stage){
 }
 function missionForStage(stage){
   var city=S.city||selectedCity();
-  var reward=Math.round((450+stage*140)*city.mult/10)*10;
-  var cycle=['reach','coins','reach','escape','coins','reach'];
+  var reward=Math.round((600+stage*200)*city.mult/10)*10;
+  var cycle=['reach','coins','reach','nearmiss','escape','reach','coins','reach'];
   var type=cycle[(stage-1)%cycle.length];
   if(type==='coins'){
-    var need=6+Math.min(18,stage*2);
-    return{type:type,title:'Collect '+need+' coins',sub:'Golden coins on the roads',time:100,need:need,reward:reward};
+    var need=Math.min(30,12+stage*2);
+    return{type:type,title:'Collect '+need+' coins',sub:'Follow the arrow to the nearest coin',time:190,need:need,reward:reward};
+  }
+  if(type==='nearmiss'){
+    var nm=Math.min(10,4+stage);
+    return{type:type,title:nm+' near-miss passes',sub:'Pass traffic closely at speed — follow the arrow',time:180,need:nm,reward:reward};
   }
   if(type==='escape'){
-    return{type:type,title:'Lose the police!',sub:'Stay far from every police car',time:90,reward:reward};
+    return{type:type,title:'Lose the police!',sub:'Stay far from every police car',time:170,reward:reward};
   }
-  var titles=['Reach the checkpoint','Delivery run — reach the drop','Checkpoint sprint',
-    'Reach the marina point','Cross-city dash','Reach the skyline point'];
-  return{type:type,title:titles[(stage-1)%titles.length],sub:'Follow the blue arrow',
-    time:Math.max(40,82-stage*2),reward:reward,dist:85+Math.min(150,stage*13)};
+  var titles=['Checkpoint route — follow the arrow','Delivery route — every checkpoint',
+    'Cross-city route','Marina route — left and right turns','Skyline route','Harbor route'];
+  return{type:type,title:titles[(stage-1)%titles.length],sub:'Straight first, then turn where the arrow says',
+    time:240,reward:reward,checkpoints:Math.min(11,6+stage)};
 }
 
+/* Long route: first a long straight, then left/right turns at intersections. */
+var DIRS=[{x:0,z:1},{x:1,z:0},{x:0,z:-1},{x:-1,z:0}]; /* N E S W in grid space */
+function dirIndexOf(heading){
+  var fx=Math.sin(heading),fz=Math.cos(heading);
+  var best=0,bestDot=-2;
+  DIRS.forEach(function(d,i){var dot=d.x*fx+d.z*fz;if(dot>bestDot){bestDot=dot;best=i;}});
+  return best;
+}
+function buildRoute(stage){
+  var cur={x:clamp(Math.round(S.x/40)*40,-160,160),z:clamp(Math.round(S.z/40)*40,-160,160)};
+  var pref=dirIndexOf(S.heading);
+  /* order: straight ahead first, then left, right, back (screen-left = +x when facing +z) */
+  function room(dir){var d=DIRS[dir];
+    if(d.x>0)return 160-cur.x;if(d.x<0)return cur.x+160;
+    if(d.z>0)return 160-cur.z;return cur.z+160;}
+  var order=[pref,(pref+1)%4,(pref+3)%4,(pref+2)%4];
+  var dir=order[0];
+  for(var oi=0;oi<order.length;oi++){if(room(order[oi])>=140){dir=order[oi];break;}}
+  var count=Math.min(11,6+stage);
+  var route=[],plan=[],prevDir=null,totalLen=0;
+  for(var i=0;i<count;i++){
+    var maxLen=room(dir);
+    if(maxLen<40){ /* boxed in: turn around */
+      dir=(dir+2)%4;maxLen=room(dir);
+      if(maxLen<40)break;
+    }
+    var want=i===0?200:(80+((stage*37+i*53)%3)*40); /* straight 200m, then 80-160m legs */
+    var len=Math.min(want,Math.floor(maxLen/40)*40);
+    if(len<40)len=40;
+    cur={x:cur.x+DIRS[dir].x*len,z:cur.z+DIRS[dir].z*len};
+    route.push({x:cur.x,z:cur.z});
+    totalLen+=len;
+    if(prevDir===null)plan.push(dir===pref?'Straight':'Turn');
+    else if(dir===prevDir)plan.push('Straight');
+    else if(dir===(prevDir+1)%4)plan.push('Left');
+    else if(dir===(prevDir+3)%4)plan.push('Right');
+    else plan.push('U-turn');
+    prevDir=dir;
+    /* next leg: mostly alternate left/right, sometimes straight — varied per stage */
+    var turnPick=(stage*31+i*17)%5;
+    var options;
+    if(turnPick===0)options=[dir,(dir+1)%4,(dir+3)%4];
+    else if((i+stage)%2===0)options=[(dir+1)%4,(dir+3)%4,dir];
+    else options=[(dir+3)%4,(dir+1)%4,dir];
+    var nextDir=options[0];
+    for(var k=0;k<options.length;k++){if(room(options[k])>=80){nextDir=options[k];break;}}
+    dir=nextDir;
+  }
+  return{route:route,plan:plan.join(' → '),length:totalLen};
+}
 function randomIntersection(minDist){
   for(var i=0;i<40;i++){
     var x=pick([-160,-120,-80,-40,0,40,80,120,160]);
@@ -877,23 +1358,30 @@ function startStage(stage,silent){
   S.stage=stage;
   S.district=DISTRICTS[(stage-1)%DISTRICTS.length];
   var def=missionForStage(stage);
-  S.mission=def;S.missionTime=def.time;S.missionLeft=def.time;
-  S.missionCoins=0;S.escapeHeld=0;
+  S.mission=def;S.missionCoins=0;S.missionNear=0;S.escapeHeld=0;
+  S.route=null;S.routeIdx=0;S.routePlan='';
   var city=S.city||selectedCity();
   S.trafficActive=clamp(6+stage+city.traffic,6,11);
-  S.trafficSpeedMult=1+Math.min(0.55,(stage-1)*0.07)+city.traffic*0.03;
+  S.trafficSpeedMult=1+Math.min(0.4,(stage-1)*0.05)+city.traffic*0.03;
   applyTheme(city,stage);
   if(def.type==='reach'){
-    var pt=stage===1?{x:0,z:40}:randomIntersection(def.dist);
-    S.target=pt;checkpoint.position.set(pt.x,0,pt.z);checkpoint.visible=true;
+    var built=buildRoute(stage);
+    S.route=built.route;S.routePlan=built.plan;
+    def.checkpoints=built.route.length;
+    def.time=Math.round(built.length/15)+80; /* generous: a long stage, never rushed */
+    S.target=S.route[0];
+    checkpoint.position.set(S.target.x,0,S.target.z);checkpoint.visible=true;
   }else if(def.type==='coins'){
     S.target=null;checkpoint.visible=false;
-    coins.forEach(function(c){if(c.taken&&Math.random()<0.75){c.taken=false;c.mesh.visible=true;}});
-  }else{
+    coins.forEach(function(c){if(c.taken&&Math.random()<0.85){c.taken=false;c.mesh.visible=true;}});
+  }else if(def.type==='escape'){
     S.target=null;checkpoint.visible=false;
     S.wanted=Math.max(S.wanted,3);S.crimeCooldown=6;sirenBlip();
+  }else{
+    S.target=null;checkpoint.visible=false;
   }
-  el.missionLabel.textContent='STAGE '+stage+' · '+S.district.toUpperCase();
+  S.missionTime=def.time;S.missionLeft=def.time;
+  el.missionLabel.textContent='STAGE '+stage+' · '+S.district.toUpperCase()+' · '+city.name.toUpperCase();
   el.missionText.textContent=def.title;
   el.missionSub.textContent=def.sub+' · Reward ◉'+def.reward.toLocaleString();
   if(!silent)toast('STAGE '+stage+' — '+S.district.toUpperCase(),'#00e5ff');
@@ -901,7 +1389,8 @@ function startStage(stage,silent){
 function completeMission(){
   var cleared=S.stage,reward=S.mission.reward;
   S.coinCount+=reward;S.score+=reward;S.missionsDone++;
-  S.health=clamp(S.health+18,0,100);
+  addDaily('stages',1);
+  S.health=clamp(S.health+30,0,100);
   S.wanted=Math.max(0,S.wanted-1);
   burst(S.x,2.2,S.z,42,0x00e5ff,5,8);
   jingle();
@@ -912,23 +1401,23 @@ function completeMission(){
   },1900);
 }
 function failMission(){
-  toast('TIME UP — TRY AGAIN','#ff1744');
+  toast('TIME UP — SAME STAGE, TRY AGAIN','#ffb300');
   beep(220,0.4,'sawtooth',0.14);beep(165,0.5,'sawtooth',0.14,0.2);
-  S.health=clamp(S.health-8,1,100);
+  S.health=clamp(S.health+25,0,100); /* no punishment: keep driving */
   startStage(S.stage,true);
 }
 function resetGame(){
   S={playing:false,paused:false,over:false,x:3.5,z:-70,y:0,vy:0,heading:0,speed:0,
      vx:0,vz:0,coinCount:0,score:0,health:100,nitro:60,wanted:0,bust:0,
      crimeCooldown:0,wantedTimer:0,hitCooldown:0,missionsDone:0,driftScore:0,time:0,
-     combo:1,comboTimer:0,stage:1,district:'Downtown',trafficActive:7,trafficSpeedMult:1,
+     combo:1,comboTimer:0,stage:(window.__nexaStartStage||1),district:'Downtown',trafficActive:7,trafficSpeedMult:1,
      banked:false,car:selectedCar(),city:selectedCity(),mission:null,missionTime:1,
-     missionLeft:1,missionCoins:0,escapeHeld:0,target:null};
+     missionLeft:1,missionCoins:0,missionNear:0,escapeHeld:0,target:null,route:null,routeIdx:0,routePlan:''};
   coins.forEach(function(c){c.taken=false;c.mesh.visible=true;});
   police.forEach(function(p){p.active=false;p.mesh.visible=false;});
   player.position.set(S.x,0,S.z);player.rotation.set(0,0,0);
   applyCarSelection();
-  startStage(1,true);
+  startStage(S.stage,true);
   updateHUD(0);
 }
 function gameOver(title){
@@ -950,6 +1439,8 @@ function gameOver(title){
     'Time survived: <b>'+mins+':'+(secs<10?'0':'')+secs+'</b>';
   document.body.classList.add('menu-open');
   el.gameOver.classList.remove('hidden');
+  var again=document.getElementById('btnAgain');
+  if(again)again.textContent='PLAY AGAIN — STAGE '+S.stage;
   beep(392,0.3,'triangle',0.16);beep(311,0.3,'triangle',0.16,0.25);beep(233,0.6,'triangle',0.16,0.5);
 }
 function addCrime(amount){
@@ -958,6 +1449,34 @@ function addCrime(amount){
 }
 
 /* ---------- HUD ---------- */
+function guidanceTarget(){
+  if(S.target)return{x:S.target.x,z:S.target.z};
+  if(!S.mission)return null;
+  if(S.mission.type==='coins'){
+    var best=null,bd=1e9;
+    coins.forEach(function(c){if(c.taken)return;
+      var d=Math.hypot(S.x-c.mesh.position.x,S.z-c.mesh.position.z);
+      if(d<bd){bd=d;best={x:c.mesh.position.x,z:c.mesh.position.z};}});
+    return best;
+  }
+  if(S.mission.type==='nearmiss'){
+    var bt=null,td=1e9;
+    traffic.forEach(function(tr){if(!tr.active)return;
+      var d=Math.hypot(S.x-tr.x,S.z-tr.z);
+      if(d<td){td=d;bt={x:tr.x,z:tr.z};}});
+    return bt;
+  }
+  if(S.mission.type==='escape'){
+    var bp=null,pd=1e9;
+    police.forEach(function(pol){if(!pol.active)return;
+      var d=Math.hypot(S.x-pol.x,S.z-pol.z);
+      if(d<pd){pd=d;bp=pol;}});
+    if(bp){var dx=S.x-bp.x,dz=S.z-bp.z,dd=Math.hypot(dx,dz)||1;
+      return{x:clamp(S.x+dx/dd*90,-180,180),z:clamp(S.z+dz/dd*90,-180,180)};}
+    return{x:S.x+Math.sin(S.heading)*90,z:S.z+Math.cos(S.heading)*90};
+  }
+  return null;
+}
 function updateHUD(dt){
   el.coins.textContent='◉ '+S.coinCount.toLocaleString();
   el.score.textContent='STAGE '+S.stage+' · SCORE '+S.score.toLocaleString();
@@ -968,27 +1487,121 @@ function updateHUD(dt){
   el.healthNum.textContent=Math.ceil(S.health);
   el.nitroBar.style.width=clamp(S.nitro,0,100)+'%';
   el.bustWrap.style.display=S.bust>0.02?'block':'none';
-  el.bustBar.style.width=clamp(S.bust/3*100,0,100)+'%';
+  el.bustBar.style.width=clamp(S.bust/5*100,0,100)+'%';
+  if(el.combo){
+    if(S.combo>1&&S.playing){el.combo.textContent='COMBO x'+S.combo+' — NEAR MISS BONUS';el.combo.classList.add('show');}
+    else el.combo.classList.remove('show');
+  }
   if(S.mission){
     el.timerBar.style.width=clamp(S.missionLeft/S.missionTime*100,0,100)+'%';
+    el.timerBar.style.background=S.missionLeft<20?'#ff1744':'linear-gradient(90deg,#ff2e88,#ffb300)';
+    var secs=Math.max(0,Math.ceil(S.missionLeft));
+    var timeTxt=Math.floor(secs/60)+':'+(secs%60<10?'0':'')+(secs%60);
     if(S.mission.type==='coins'){
-      el.missionSub.textContent='Coins: '+S.missionCoins+' / '+S.mission.need+' · Reward ◉'+S.mission.reward.toLocaleString()+' · '+Math.ceil(S.missionLeft)+'s';
+      el.missionSub.textContent='Coins: '+S.missionCoins+' / '+S.mission.need+' · Reward ◉'+S.mission.reward.toLocaleString()+' · '+timeTxt;
+    }else if(S.mission.type==='nearmiss'){
+      el.missionSub.textContent='Near misses: '+S.missionNear+' / '+S.mission.need+' · Reward ◉'+S.mission.reward.toLocaleString()+' · '+timeTxt;
     }else if(S.mission.type==='escape'){
-      el.missionSub.textContent='Escape: '+Math.floor(S.escapeHeld/5*100)+'% · Reward ◉'+S.mission.reward.toLocaleString()+' · '+Math.ceil(S.missionLeft)+'s';
+      el.missionSub.textContent='Escape: '+Math.floor(S.escapeHeld/10*100)+'% · Reward ◉'+S.mission.reward.toLocaleString()+' · '+timeTxt;
+    }else if(S.route){
+      el.missionSub.textContent='Checkpoint '+(S.routeIdx+1)+' / '+S.route.length+' · Reward ◉'+S.mission.reward.toLocaleString()+' · '+timeTxt;
     }else{
-      el.missionSub.textContent=S.mission.sub+' · Reward ◉'+S.mission.reward.toLocaleString()+' · '+Math.ceil(S.missionLeft)+'s';
+      el.missionSub.textContent=S.mission.sub+' · Reward ◉'+S.mission.reward.toLocaleString()+' · '+timeTxt;
     }
   }
-  if(S.target){
-    var dx=S.target.x-S.x,dz=S.target.z-S.z;
+  /* clear arrow guidance: straight / left / right / turn around, with distance */
+  var gt=S.playing?guidanceTarget():null;
+  if(gt){
+    var dx=gt.x-S.x,dz=gt.z-S.z;
     var dist=Math.hypot(dx,dz);
-    var bearing=Math.atan2(dx,dz)-S.heading;
-    el.arrow.style.transform='rotate('+(-90-bearing*180/Math.PI)+'deg)';
-    el.navDist.textContent=Math.round(dist)+' m';
-    el.arrow.parentNode.style.opacity='1';
+    var diff=angDiff(Math.atan2(dx,dz),S.heading);
+    el.arrow.style.transform='rotate('+(-90-diff*180/Math.PI)+'deg)';
+    var label,color,turn='';
+    if(Math.abs(diff)<0.42){label='GO STRAIGHT';color='#69f0ae';}
+    else if(Math.abs(diff)>2.65){label=diff>0?'TURN AROUND ◀':'TURN AROUND ▶';color='#ff8a80';turn=diff>0?'left':'right';}
+    else if(diff>0){label='TURN LEFT';color='#ffb300';turn='left';}
+    else{label='TURN RIGHT';color='#ffb300';turn='right';}
+    el.navText.textContent=label;
+    el.navText.style.color=color;
+    el.arrow.style.color=color;
+    el.arrow.style.textShadow='0 0 16px '+color;
+    el.navArrow.style.borderColor=color;
+    el.navArrow.classList.toggle('turn',!!turn);
+    el.navArrow.classList.toggle('near',!!turn&&dist<45);
+    el.turnLeft.classList.toggle('show',turn==='left');
+    el.turnRight.classList.toggle('show',turn==='right');
+    var where='';
+    if(S.route)where='Checkpoint '+(S.routeIdx+1)+'/'+S.route.length+' · ';
+    else if(S.mission&&S.mission.type==='coins')where='Nearest coin · ';
+    else if(S.mission&&S.mission.type==='nearmiss')where='Nearest traffic · ';
+    else if(S.mission&&S.mission.type==='escape')where='Escape route · ';
+    el.navDist.textContent=where+Math.round(dist)+' m'+(turn&&dist<45?' — turn now!':'');
+    el.navArrow.style.opacity='1';
   }else{
-    el.arrow.parentNode.style.opacity='0';
+    el.navArrow.style.opacity='0';
+    el.turnLeft.classList.remove('show');
+    el.turnRight.classList.remove('show');
   }
+}
+
+/* sidebar meta: points, unlock progress, next reward, daily missions */
+function setBar(id,labelId,pct,label){
+  var bar=document.getElementById(id),lab=document.getElementById(labelId);
+  if(bar)bar.style.width=clamp(pct,0,100)+'%';
+  if(lab)lab.textContent=label;
+}
+function dailyHTML(){
+  return DAILY.missions.map(function(m,i){
+    var prog=Math.min(DAILY.progress[m.key]||0,m.target);
+    var done=!!DAILY.claimed[i];
+    return '<div class="dailyRow"><div class="dailyTop"><span>'+(done?'✓ ':'')+m.label+
+      '</span>'+(done?'<span class="dailyDone">DONE +◉'+m.reward.toLocaleString()+'</span>'
+      :'<span class="dailyReward">+◉'+m.reward.toLocaleString()+'</span>')+
+      '</div><div class="prog"><div style="width:'+Math.round(prog/m.target*100)+'%"></div></div>'+
+      '<div class="progLabel">'+prog+' / '+m.target+'</div></div>';
+  }).join('');
+}
+function updateMetaUI(){
+  var G=window.__nexaGarage;if(!G)return;
+  var run=(S&&!S.banked)?S.coinCount:0;
+  var total=G.wallet+run;
+  function setText(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  setText('pointsTotal',total.toLocaleString());
+  setText('pointsWallet',G.wallet.toLocaleString());
+  setText('pointsRun',run.toLocaleString());
+  setText('sidePointsVal',total.toLocaleString());
+  var play=document.getElementById('btnPlay');
+  if(play&&!play.dataset.failed&&S)
+    play.textContent='▶  PLAY — STAGE '+S.stage+' · '+G.cities[G.city].name.toUpperCase();
+  var nextCar=null,nextCity=null;
+  G.cars.forEach(function(c,i){if(!G.unlockedCars[i]&&(!nextCar||c.cost<nextCar.cost))nextCar=c;});
+  G.cities.forEach(function(c,i){if(!G.unlockedCities[i]&&(!nextCity||c.cost<nextCity.cost))nextCity=c;});
+  function unlockInfo(item,kind){
+    if(!item)return{pct:100,label:'All '+kind+' unlocked — you own everything!'};
+    var left=Math.max(0,item.cost-total);
+    return{pct:total/item.cost*100,
+      label:item.name+' — ◉ '+total.toLocaleString()+' / '+item.cost.toLocaleString()+
+        (left>0?' · '+left.toLocaleString()+' to go':' · ready to unlock!')};
+  }
+  var uc=unlockInfo(nextCar,'cars'),ut=unlockInfo(nextCity,'cities');
+  setBar('unlockCarBar','unlockCarLabel',uc.pct,uc.label);
+  setBar('unlockCarBar2','unlockCarLabel2',uc.pct,'Next car: '+uc.label);
+  setBar('unlockCityBar','unlockCityLabel',ut.pct,ut.label);
+  setBar('unlockCityBar2','unlockCityLabel2',ut.pct,'Next city: '+ut.label);
+  var next=null;
+  [nextCar,nextCity].forEach(function(it){if(it&&(!next||it.cost<next.cost))next=it;});
+  if(next){
+    var info=unlockInfo(next,'rewards');
+    setText('nextRewardName',next.name+'  ·  ◉ '+next.cost.toLocaleString());
+    setBar('nextRewardBar','nextRewardLabel',info.pct,info.label);
+  }else{
+    setText('nextRewardName','Everything unlocked!');
+    setBar('nextRewardBar','nextRewardLabel',100,'All cars and cities are yours. Keep clearing stages!');
+  }
+  var html=dailyHTML();
+  ['dailyList','dailyList2'].forEach(function(id){
+    var e=document.getElementById(id);if(e&&e.innerHTML!==html)e.innerHTML=html;
+  });
 }
 
 /* minimap */
@@ -1006,6 +1619,15 @@ function drawMinimap(){
   }
   mmCtx.fillStyle='#ffd54a';
   coins.forEach(function(c){if(!c.taken){mmCtx.beginPath();mmCtx.arc(px(c.mesh.position.x),pz(c.mesh.position.z),2.2,0,7);mmCtx.fill();}});
+  if(S.route&&S.route.length){
+    mmCtx.strokeStyle='rgba(0,229,255,0.85)';mmCtx.lineWidth=3;mmCtx.setLineDash([6,5]);
+    mmCtx.beginPath();mmCtx.moveTo(px(S.x),pz(S.z));
+    for(var ri2=S.routeIdx;ri2<S.route.length;ri2++)mmCtx.lineTo(px(S.route[ri2].x),pz(S.route[ri2].z));
+    mmCtx.stroke();mmCtx.setLineDash([]);
+    mmCtx.fillStyle='rgba(0,229,255,0.75)';
+    for(var rj=S.routeIdx+1;rj<S.route.length;rj++){
+      mmCtx.beginPath();mmCtx.arc(px(S.route[rj].x),pz(S.route[rj].z),3.4,0,7);mmCtx.fill();}
+  }
   if(S.target){
     mmCtx.fillStyle='#00e5ff';
     mmCtx.beginPath();mmCtx.arc(px(S.target.x),pz(S.target.z),6+Math.sin(performance.now()/180)*2,0,7);mmCtx.fill();
@@ -1039,7 +1661,10 @@ function collideBuildings(obj,radius){
 
 /* ---------- update ---------- */
 var lastT=performance.now()/1000,elapsed=0,mmTimer=0,sirenTimer=0,hudTimer=0,nearToastAt=0;
+var metaTimer=0;
 function update(dt,t){
+  metaTimer-=dt;
+  if(metaTimer<=0){metaTimer=0.5;updateMetaUI();}
   /* traffic always moves (menu backdrop too) */
   traffic.forEach(function(tr,idx){
     if(idx>=(S.trafficActive||11)){tr.active=false;tr.mesh.visible=false;return;}
@@ -1096,6 +1721,7 @@ function update(dt,t){
   }
 
   S.time+=dt;
+  if(S.hitCooldown<=0&&S.health<100)S.health=Math.min(100,S.health+0.9*dt);
   S.hitCooldown=Math.max(0,S.hitCooldown-dt);
   S.crimeCooldown=Math.max(0,S.crimeCooldown-dt);
 
@@ -1110,8 +1736,8 @@ function update(dt,t){
     if(Math.random()<0.75)burst(S.x-Math.sin(S.heading)*2.4,0.55,S.z-Math.cos(S.heading)*2.4,2,0x00e5ff,0.6,1.2);
   }
   var car=S.car||selectedCar(),city=S.city||selectedCity();
-  var stageBonus=Math.min(14,(S.stage-1)*1.7);
-  var cruise=car.cruise+city.speed+stageBonus+Math.min(6,Math.floor(S.time/60)*1.5);
+  var stageBonus=Math.min(6,(S.stage-1)*0.8);
+  var cruise=car.cruise+city.speed+stageBonus+Math.min(3,Math.floor(S.time/90)*1);
   var maxSpeed=usingNitro?car.boost+city.speed+stageBonus:cruise;
   if(input.gas)S.speed+=(usingNitro?car.accel+14:car.accel)*dt*(1-clamp(S.speed/maxSpeed,0,1)*0.72);
   else if(input.brake){
@@ -1124,7 +1750,7 @@ function update(dt,t){
   if(!usingNitro&&S.speed>cruise)S.speed=Math.max(cruise,S.speed-30*dt);
 
   var speedFactor=clamp(Math.abs(S.speed)/16,0,1);
-  var steerRate=(car.steer||2.15)*speedFactor*(S.speed<0?-1:1);
+  var steerRate=(car.steer||2.3)*speedFactor*(S.speed<0?-1:1);
   S.heading+=steer*steerRate*dt/(1+Math.abs(S.speed)*0.011);
 
   var fx=Math.sin(S.heading),fz=Math.cos(S.heading);
@@ -1147,9 +1773,9 @@ function update(dt,t){
     S.y=0;S.vy=0;
     for(var ri=0;ri<ramps.length;ri++){
       var rp=ramps[ri];
-      if(Math.hypot(S.x-rp.x,S.z-rp.z)<3.4&&Math.abs(S.speed)>17&&
+      if(Math.hypot(S.x-rp.x,S.z-rp.z)<3.4&&Math.abs(S.speed)>12&&
          Math.abs(angDiff(S.heading,rp.heading))<0.65){
-        S.vy=clamp(Math.abs(S.speed)*0.30,6,17);S.y=0.4;
+        S.vy=clamp(Math.abs(S.speed)*0.32,5,13);S.y=0.4;addDaily('air',1);
         S.score+=150;S.coinCount+=20;toast('AIR TIME +◉20','#00e5ff');
         beep(660,0.18,'triangle',0.14);beep(990,0.24,'triangle',0.14,0.12);
         break;
@@ -1157,7 +1783,7 @@ function update(dt,t){
     }
   }else{
     S.vy-=26*dt;S.y+=S.vy*dt;
-    if(S.y<=0){S.y=0;S.vy=0;burst(S.x,0.4,S.z,14,0xcfd8ff,3,2.4);if(!reduced)shake=Math.max(shake,0.25);}
+    if(S.y<=0){S.y=0;S.vy=0;burst(S.x,0.4,S.z,14,0xcfd8ff,3,2.4);if(!reduced&&shakeOn)shake=Math.max(shake,0.25);}
   }
 
   /* world bounds */
@@ -1167,14 +1793,14 @@ function update(dt,t){
   /* building collision */
   var beforeSpeed=Math.abs(S.speed);
   if(collideBuildings(S,1.7)&&S.y<2){
-    if(beforeSpeed>9&&S.hitCooldown<=0){
-      S.health-=clamp(beforeSpeed*0.18,2,8);
-      S.hitCooldown=0.7;shake=reduced?0:0.55;
+    if(beforeSpeed>7&&S.hitCooldown<=0){
+      S.health-=clamp(beforeSpeed*0.10,1,4);
+      S.hitCooldown=0.7;shake=(reduced||!shakeOn)?0:0.55;
       el.damage.style.opacity='1';
       setTimeout(function(){el.damage.style.opacity='0';},150);
       burst(S.x,1,S.z,16,0xffb300,4,5);
       beep(90,0.28,'sawtooth',0.2);
-      if(beforeSpeed>24)addCrime(1);
+      if(beforeSpeed>19)addCrime(1);
     }
     S.speed*=0.62;S.vx*=0.62;S.vz*=0.62;
   }
@@ -1184,8 +1810,10 @@ function update(dt,t){
     if(!tr.active)return;
     var dx=S.x-tr.x,dz=S.z-tr.z,d=Math.hypot(dx,dz);
     if(d>9)tr.nearMissed=false;
-    if(d>=3.3&&d<5.4&&Math.abs(S.speed)>26&&S.y<1.6&&!tr.nearMissed){
+    if(d>=3.3&&d<5.4&&Math.abs(S.speed)>17&&S.y<1.6&&!tr.nearMissed){
       tr.nearMissed=true;S.combo=Math.min(5,S.combo+1);S.comboTimer=6;
+      if(S.mission&&S.mission.type==='nearmiss')S.missionNear++;
+      addDaily('near',1);
       var nmPts=100*S.combo;S.score+=nmPts;S.coinCount+=15*S.combo;S.nitro=clamp(S.nitro+12,0,100);
       if(elapsed-nearToastAt>1.4){nearToastAt=elapsed;toast('NEAR MISS +'+nmPts+'  x'+S.combo,'#ffb300');}
       beep(1046,0.14,'triangle',0.14);
@@ -1193,8 +1821,8 @@ function update(dt,t){
     if(d<3.3&&S.y<1.6){
       var push=(3.3-d)||0.1;
       S.x+=dx/(d||1)*push;S.z+=dz/(d||1)*push;
-      if(Math.abs(S.speed)>8&&S.hitCooldown<=0){
-        S.health-=4;S.hitCooldown=0.8;shake=reduced?0:0.5;
+      if(Math.abs(S.speed)>6&&S.hitCooldown<=0){
+        S.health-=2;S.hitCooldown=0.8;shake=(reduced||!shakeOn)?0:0.5;
         el.damage.style.opacity='1';
         setTimeout(function(){el.damage.style.opacity='0';},150);
         burst(S.x,1,S.z,18,0xff7043,4.5,5);
@@ -1214,6 +1842,7 @@ function update(dt,t){
       S.coinCount+=25;S.score+=50*S.combo;
       S.nitro=clamp(S.nitro+7,0,100);
       if(S.mission&&S.mission.type==='coins')S.missionCoins++;
+      addDaily('coins',1);
       burst(p.x,1.4,p.z,12,0xffd54a,2.6,4.5);
       beep(1320,0.12,'sine',0.15);beep(1760,0.16,'sine',0.12,0.07);
     }
@@ -1234,7 +1863,7 @@ function update(dt,t){
       var a=S.heading+Math.PI+rand(-0.7,0.7);
       p.x=clamp(S.x+Math.sin(a)*42,-BOUND,BOUND);
       p.z=clamp(S.z+Math.cos(a)*42,-BOUND,BOUND);
-      p.heading=Math.atan2(S.x-p.x,S.z-p.z);p.speed=20;
+      p.heading=Math.atan2(S.x-p.x,S.z-p.z);p.speed=14;
       sirenBlip();
     }
     if(idx>=wantedCars&&p.active){p.active=false;p.mesh.visible=false;}
@@ -1242,11 +1871,11 @@ function update(dt,t){
     var tx=S.x+S.vx*0.55,tz=S.z+S.vz*0.55;
     var desired=Math.atan2(tx-p.x,tz-p.z);
     var diff=angDiff(desired,p.heading);
-    p.heading+=clamp(diff,-1.9*dt,1.9*dt);
+    p.heading+=clamp(diff,-1.6*dt,1.6*dt);
     var dist=Math.hypot(S.x-p.x,S.z-p.z);
     nearestPolice=Math.min(nearestPolice,dist);
-    var topSpeed=42+S.wanted*2+(dist>70?12:0);
-    p.speed=lerp(p.speed,Math.abs(diff)>1.9?14:topSpeed,1-Math.exp(-1.6*dt));
+    var topSpeed=25+S.wanted*1.4+(dist>70?7:0);
+    p.speed=lerp(p.speed,Math.abs(diff)>1.9?10:topSpeed,1-Math.exp(-1.6*dt));
     p.x+=Math.sin(p.heading)*p.speed*dt;
     p.z+=Math.cos(p.heading)*p.speed*dt;
     collideBuildings(p,1.7);
@@ -1260,30 +1889,48 @@ function update(dt,t){
     if(dist<3.4&&S.y<1.6){
       var dx2=S.x-p.x,dz2=S.z-p.z,d2=Math.hypot(dx2,dz2)||1;
       S.x+=dx2/d2*(3.4-d2);S.z+=dz2/d2*(3.4-d2);
-      if(S.hitCooldown<=0){S.health-=5;S.hitCooldown=0.8;shake=reduced?0:0.45;beep(100,0.25,'sawtooth',0.18);}
+      if(S.hitCooldown<=0){S.health-=2.5;S.hitCooldown=0.8;shake=(reduced||!shakeOn)?0:0.45;beep(100,0.25,'sawtooth',0.18);}
       S.speed*=0.72;p.speed*=0.6;
     }
   });
   if(S.wanted>0){
     sirenTimer-=dt;
     if(sirenTimer<=0){sirenTimer=1.6;if(nearestPolice<80)sirenBlip();}
-    if(nearestPolice<8.5&&Math.abs(S.speed)<7)S.bust+=dt;
-    else S.bust=Math.max(0,S.bust-dt*0.8);
-    if(S.bust>=3){gameOver('BUSTED!');return;}
+    if(nearestPolice<7.5&&Math.abs(S.speed)<5)S.bust+=dt;
+    else S.bust=Math.max(0,S.bust-dt*0.9);
+    if(S.bust>=5){gameOver('BUSTED!');return;}
   }else S.bust=0;
 
   /* missions */
   S.missionLeft-=dt;
   if(S.mission.type==='reach'&&S.target){
-    if(Math.hypot(S.x-S.target.x,S.z-S.target.z)<7.5){completeMission();}
+    if(Math.hypot(S.x-S.target.x,S.z-S.target.z)<9){
+      addDaily('checkpoints',1);
+      if(S.route&&S.routeIdx<S.route.length-1){
+        S.routeIdx++;
+        S.target=S.route[S.routeIdx];
+        checkpoint.position.set(S.target.x,0,S.target.z);
+        var cpBonus=50+10*S.stage;
+        S.coinCount+=cpBonus;S.score+=cpBonus;
+        S.health=clamp(S.health+4,0,100);
+        S.missionLeft+=20; /* every checkpoint adds time: stage never feels rushed */
+        burst(S.x,2.2,S.z,26,0x00e5ff,4,7);
+        toast('CHECKPOINT '+S.routeIdx+'/'+S.route.length+'  +◉'+cpBonus,'#00e5ff');
+        beep(880,0.16,'triangle',0.15);beep(1174,0.2,'triangle',0.13,0.1);
+        updateHUD(0);
+      }else completeMission();
+    }
     else if(S.missionLeft<=0)failMission();
   }else if(S.mission.type==='coins'){
     if(S.missionCoins>=S.mission.need)completeMission();
     else if(S.missionLeft<=0)failMission();
+  }else if(S.mission.type==='nearmiss'){
+    if(S.missionNear>=S.mission.need)completeMission();
+    else if(S.missionLeft<=0)failMission();
   }else if(S.mission.type==='escape'){
     if(nearestPolice>58||S.wanted===0)S.escapeHeld+=dt;
     else S.escapeHeld=Math.max(0,S.escapeHeld-dt*0.7);
-    if(S.escapeHeld>=5){
+    if(S.escapeHeld>=10){
       S.wanted=0;S.bust=0;completeMission();
     }else if(S.missionLeft<=0)failMission();
   }
@@ -1372,11 +2019,24 @@ function cycleCam(){
   camMode=(camMode+1)%3;
   toast(['CHASE CAM','CLOSE CAM','HOOD CAM'][camMode],'#00e5ff');
 }
-function togglePause(){
+function togglePause(force){
   if(!S.playing)return;
-  S.paused=!S.paused;
-  toast(S.paused?'PAUSED':'GO!','#ffb300');
+  S.paused=(typeof force==='boolean')?force:!S.paused;
+  var pm=document.getElementById('pauseMenu');
+  if(pm)pm.classList.toggle('hidden',!S.paused);
+  var ps=document.getElementById('pauseSub');
+  if(ps)ps.textContent='Stage '+S.stage+' · '+S.district+' · Score '+S.score.toLocaleString()+' · ◉ '+S.coinCount.toLocaleString();
+  syncPauseButtons();
+  if(!S.paused)toast('GO!','#69f0ae');
   if(engineGain&&S.paused)engineGain.gain.value=0;
+}
+function syncPauseButtons(){
+  var sb=document.getElementById('btnSound2');
+  if(sb)sb.textContent=soundOn?'♪ SOUND ON':'✕ SOUND OFF';
+  var sh=document.getElementById('btnShake');
+  if(sh)sh.textContent=shakeOn?'SHAKE ON':'SHAKE OFF';
+  var cb=document.getElementById('btnCam2');
+  if(cb)cb.textContent=['CHASE CAM','CLOSE CAM','HOOD CAM'][camMode];
 }
 document.getElementById('btnPause').addEventListener('click',function(){initAudio();togglePause();});
 document.getElementById('btnSound').addEventListener('click',function(){
@@ -1403,6 +2063,7 @@ function startPlay(){
   if(S.over)resetGame();
   el.menu.classList.add('hidden');
   el.gameOver.classList.add('hidden');
+  var pm=document.getElementById('pauseMenu');if(pm)pm.classList.add('hidden');
   document.body.classList.remove('menu-open');
   S.playing=true;S.paused=false;S.over=false;
   toast('STAGE '+S.stage+' — '+S.district.toUpperCase(),'#00e676');
@@ -1410,7 +2071,83 @@ function startPlay(){
   drawMinimap();
 }
 document.getElementById('btnPlay').addEventListener('click',startPlay);
-document.getElementById('btnAgain').addEventListener('click',function(){resetGame();startPlay();});
+document.querySelectorAll('.playBtnAlt').forEach(function(b){
+  b.addEventListener('click',startPlay);
+});
+document.getElementById('btnAgain').addEventListener('click',function(){
+  window.__nexaStartStage=S.stage; /* continue where you reached, not back to stage 1 */
+  buildStageUI();resetGame();startPlay();
+});
+document.getElementById('btnMenuHud').addEventListener('click',function(){
+  initAudio();
+  if(S.playing)togglePause(true);
+});
+document.getElementById('btnResume').addEventListener('click',function(){initAudio();togglePause(false);});
+document.getElementById('btnRestart').addEventListener('click',function(){
+  initAudio();resetGame();startPlay();
+});
+document.getElementById('btnPauseMenu').addEventListener('click',function(){
+  initAudio();
+  var pm=document.getElementById('pauseMenu');if(pm)pm.classList.add('hidden');
+  el.menu.classList.remove('hidden');
+  document.body.classList.add('menu-open');
+  if(window.__nexaShowPanel)window.__nexaShowPanel('play');
+  resetGame();
+});
+document.getElementById('btnSound2').addEventListener('click',function(){
+  soundOn=!soundOn;
+  var main=document.getElementById('btnSound');if(main)main.textContent=soundOn?'♪':'✕';
+  if(!soundOn&&engineGain)engineGain.gain.value=0;
+  syncPauseButtons();
+});
+document.getElementById('btnCam2').addEventListener('click',function(){cycleCam();syncPauseButtons();});
+document.getElementById('btnShake').addEventListener('click',function(){
+  shakeOn=!shakeOn;if(!shakeOn)shake=0;syncPauseButtons();
+});
+
+/* stages panel: pick a starting stage + preview what is coming */
+function stageTypeLabel(type){
+  return{reach:'Checkpoint route',coins:'Coin hunt',nearmiss:'Near-miss challenge',escape:'Police escape'}[type]||type;
+}
+function buildStageUI(){
+  var row=document.getElementById('stageRow');
+  var list=document.getElementById('stageList');
+  var noteEl=document.getElementById('stageNote');
+  var chosen=window.__nexaStartStage||1;
+  if(row){
+    row.innerHTML='';
+    for(var i=1;i<=8;i++){
+      (function(stageNum){
+        var def=missionForStage(stageNum);
+        var b=document.createElement('button');
+        b.type='button';
+        b.className='stageChip'+(stageNum===chosen?' selected':'');
+        b.innerHTML=stageNum+'<small>'+stageTypeLabel(def.type)+'</small>';
+        b.addEventListener('click',function(){
+          window.__nexaStartStage=stageNum;
+          buildStageUI();
+          resetGame();
+          updateMetaUI();
+        });
+        row.appendChild(b);
+      })(i);
+    }
+  }
+  if(noteEl){
+    var d=missionForStage(chosen);
+    noteEl.textContent='Stage '+chosen+' · '+DISTRICTS[(chosen-1)%DISTRICTS.length]+' — '+
+      stageTypeLabel(d.type)+', reward ◉'+d.reward.toLocaleString()+'. Long stage: straight first, then follow the arrow.';
+  }
+  if(list){
+    var html='';
+    for(var j=chosen;j<chosen+5;j++){
+      var dj=missionForStage(j);
+      html+='<li><b>Stage '+j+'</b> · '+DISTRICTS[(j-1)%DISTRICTS.length]+' — '+
+        stageTypeLabel(dj.type)+' · reward ◉'+dj.reward.toLocaleString()+'</li>';
+    }
+    list.innerHTML=html;
+  }
+}
 document.getElementById('btnMenu').addEventListener('click',function(){
   el.gameOver.classList.add('hidden');
   el.menu.classList.remove('hidden');
@@ -1432,8 +2169,10 @@ window.addEventListener('resize',function(){
   renderer.setSize(innerWidth,innerHeight);
 });
 
-window.__nexaOnSelect=function(){applyCarSelection();applyTheme(selectedCity(),1);};
+window.__nexaOnSelect=function(){applyCarSelection();applyTheme(selectedCity(),1);buildStageUI();updateMetaUI();};
 resetGame();
+buildStageUI();
+updateMetaUI();
 drawMinimap();
 frame();
 }
