@@ -1,0 +1,10 @@
+# Neon Bay — Open City Drive
+> Free 3D open-city driving game by Nexa Creative Studio. Play in browser, no download, mobile and desktop.
+
+Play: https://nexacreativestudio.github.io/neon-bay-game/
+itch.io: https://nexacreativestudio.itch.io/neon-bay
+Guide: https://sites.google.com/view/nexabusinesstips/neon-bay-open-city-drive-free-browser-driving-game
+Developer: Nexa Creative Studio, Sialkot, Pakistan — https://sites.google.com/view/nexacreativehub
+
+## How to play
+Choose Play, follow GO STRAIGHT / TURN LEFT / TURN RIGHT guidance, reach checkpoints, collect coins, finish stages, unlock faster cars and new cities.
