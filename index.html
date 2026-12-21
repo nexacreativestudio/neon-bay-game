@@ -503,6 +503,8 @@ body.menu-open #topbar,body.menu-open #controls,body.menu-open #minimap,body.men
 <script>
 (function(){
 "use strict";
+/* Single config flag: set showContactShop=false for portal builds (Playgama/CrazyGames). */
+window.NEXA_CONFIG=window.NEXA_CONFIG||{showContactShop:true};
 var G={car:0,city:0,wallet:0,
 unlockedCars:[true,false,false,false],
 unlockedCities:[true,false,false,false],
@@ -736,7 +738,7 @@ function activatePortal(manual){
     if(card)card.appendChild(noteEl);
   }
 }
-if(isPortal())activatePortal(false);
+if(isPortal()||window.NEXA_CONFIG.showContactShop===false)activatePortal(false);
 var btn=document.getElementById('btnPortal');
 if(btn)btn.addEventListener('click',function(){activatePortal(true);});
 })();
@@ -1405,8 +1407,39 @@ function startStage(stage,silent){
   el.missionSub.textContent=def.sub+' · Reward ◉'+def.reward.toLocaleString();
   if(!silent)toast('STAGE '+stage+' — '+S.district.toUpperCase(),'#00e5ff');
 }
+
+/* Stage 1-3 engagement: bigger early rewards, no paid content. */
+function earlyStageBonus(stage){return stage<=3?1.5:1;}
+/* Rewarded-ad double points: optional, skip always available.
+   Uses Playgama Bridge v2 if present; never breaks save/SDK if absent. */
+var pendingDouble=0;
+function offerDoublePoints(reward){
+  pendingDouble=reward;
+  var old=document.getElementById('doubleOffer');if(old)old.remove();
+  var box=document.createElement('div');box.id='doubleOffer';
+  box.style.cssText='position:fixed;inset:auto 16px 90px 16px;z-index:99;background:rgba(10,6,32,.94);border:2px solid #ffd54a;border-radius:16px;padding:16px;text-align:center;color:#fff;font-family:Arial,sans-serif';
+  box.innerHTML='<b style="font-size:20px">Stage clear! +◉'+reward.toLocaleString()+'</b><br>Watch an ad to double it to +◉'+(reward*2).toLocaleString()+'?<br><br>';
+  var watch=document.createElement('button');watch.textContent='▶ WATCH AD — DOUBLE POINTS';
+  var skip=document.createElement('button');skip.textContent='Skip';
+  watch.style.cssText=skip.style.cssText='padding:12px 16px;margin:4px;border-radius:999px;border:0;font-weight:900;cursor:pointer';
+  watch.style.background='#ffd54a';skip.style.background='#333';skip.style.color='#fff';
+  function close(){box.remove();pendingDouble=0;S.paused=false;}
+  skip.onclick=close;
+  watch.onclick=function(){
+    watch.disabled=true;watch.textContent='Loading ad...';
+    function grant(){if(pendingDouble){S.coinCount+=pendingDouble;S.score+=pendingDouble;toast('DOUBLE POINTS +◉'+pendingDouble.toLocaleString(),'#ffd54a');}close();}
+    try{
+      if(window.bridge&&bridge.advertisement&&bridge.advertisement.showRewarded){
+        var r=bridge.advertisement.showRewarded();
+        if(r&&r.then)r.then(grant).catch(close);else setTimeout(grant,1500);
+      }else{watch.textContent='Ad not available here';setTimeout(close,900);}
+    }catch(e){close();}
+  };
+  box.appendChild(watch);box.appendChild(skip);document.body.appendChild(box);
+  S.paused=true;
+}
 function completeMission(){
-  var cleared=S.stage,reward=S.mission.reward;
+  var cleared=S.stage,reward=Math.round(S.mission.reward*earlyStageBonus(cleared));
   S.coinCount+=reward;S.score+=reward;S.missionsDone++;
   addDaily('stages',1);
   S.health=clamp(S.health+30,0,100);
@@ -1415,6 +1448,7 @@ function completeMission(){
   jingle();
   startStage(cleared+1,true);
   toast('STAGE '+cleared+' CLEAR  +◉'+reward.toLocaleString(),'#00e676');
+  offerDoublePoints(reward);
   setTimeout(function(){
     if(S.playing&&S.stage===cleared+1)toast('STAGE '+S.stage+' — '+S.district.toUpperCase(),'#00e5ff');
   },1900);
@@ -1745,7 +1779,10 @@ function update(dt,t){
   S.crimeCooldown=Math.max(0,S.crimeCooldown-dt);
 
   /* driving */
-  var steer=(input.left?1:0)-(input.right?1:0);
+  /* Smooth steering: tap = small turn, hold = full turn. Player control matters. */
+  var steerTarget=(input.left?1:0)-(input.right?1:0);
+  S.steerValue=(S.steerValue||0)+(steerTarget-(S.steerValue||0))*Math.min(1,dt*7);
+  var steer=S.steerValue;
   input.gas=true; /* auto-run: car drives itself, player only steers */
   S.nitro=clamp(S.nitro+5*dt,0,100); /* boost refills by itself */
   if(S.comboTimer>0){S.comboTimer-=dt;if(S.comboTimer<=0)S.combo=1;}
@@ -1773,7 +1810,7 @@ function update(dt,t){
   S.heading+=steer*steerRate*dt/(1+Math.abs(S.speed)*0.011);
 
   var fx=Math.sin(S.heading),fz=Math.cos(S.heading);
-  var grip=9.5;
+  var grip=usingNitro?6.2:9.5; /* boost = faster but looser grip: timing matters */
   var blend=1-Math.exp(-grip*dt);
   S.vx=lerp(S.vx,fx*S.speed,blend);
   S.vz=lerp(S.vz,fz*S.speed,blend);
@@ -1833,7 +1870,7 @@ function update(dt,t){
       tr.nearMissed=true;S.combo=Math.min(5,S.combo+1);S.comboTimer=6;
       if(S.mission&&S.mission.type==='nearmiss')S.missionNear++;
       addDaily('near',1);
-      var nmPts=100*S.combo;S.score+=nmPts;S.coinCount+=15*S.combo;S.nitro=clamp(S.nitro+12,0,100);
+      var nmPts=100*S.combo;S.score+=nmPts;S.coinCount+=15*S.combo;S.nitro=clamp(S.nitro+(S.stage<=3?20:12),0,100); /* early near-miss boost refill */
       if(elapsed-nearToastAt>1.4){nearToastAt=elapsed;toast('NEAR MISS +'+nmPts+'  x'+S.combo,'#ffb300');}
       beep(1046,0.14,'triangle',0.14);
     }
